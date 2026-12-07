@@ -42,6 +42,7 @@
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.1-experimental" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
 		<PackageReference Include="NAudio" Version="3.4.0-preview.2" />
+		<PackageReference Include="Whisper.net" Version="1.9.2-preview1" />
 		<PackageReference Include="Whisper.net.Runtime" Version="1.9.2-preview1" />
   </ItemGroup>
 </Project>
