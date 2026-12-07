@@ -57,6 +57,7 @@ jobs:
           name: Package
 
   release:
+    needs: build
     name: Make a release draft
     runs-on: ubuntu-latest
     steps:
