@@ -57,22 +57,32 @@
   -->
   <ItemGroup>
 		<PackageReference Include="ChromaDotNet.Client" Version="2.23.1" />
+		<PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock" Version="0.1.261205-build.2762" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.VectorData.Chroma" Version="1.1.0-preview" />
 		<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.29648.1000-preview" />
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.1-experimental" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
 		<PackageReference Include="NAudio" Version="3.4.0-preview.2" />
 		<PackageReference Include="OllamaSharp" Version="5.5.2" />
 		<PackageReference Include="Whisper.net.Runtime" Version="1.9.2-preview1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Barium\Barium.csproj" />
   </ItemGroup>
 
   <!--

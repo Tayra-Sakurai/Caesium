@@ -9,6 +9,7 @@
     <File Path=".editorconfig" />
     <File Path="nuget.config" />
   </Folder>
+  <Project Path="Barium/Barium.csproj" Id="18cac71c-912a-4d2d-b171-5e47de136b02" />
   <Project Path="Caesium/Caesium.csproj" Id="59550f50-28dc-4572-aba8-daa999102d63">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
