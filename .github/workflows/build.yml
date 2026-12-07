@@ -54,8 +54,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: |
-            Packages/**
-            ${{ env.DEFAULT_PROJECT }}/Packages/**
+            Package/**
           name: Package
 
   release:
