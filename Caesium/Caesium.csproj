@@ -98,5 +98,8 @@
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <DefaultLanguage>ja-JP</DefaultLanguage>
+    <PackageCertificateThumbprint>08129D7644EA47F852727E40BFF94B489E57860B</PackageCertificateThumbprint>
+    <PackageCertificateKeyFile>Caesium_TemporaryKey.pfx</PackageCertificateKeyFile>
+    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
   </PropertyGroup>
 </Project>
