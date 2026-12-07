@@ -1,0 +1,95 @@
+name: Build WinUI package
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        description: The tag name
+        required: true
+
+  push:
+    tags:
+      - v*.*.*
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build app
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      SOLUTION_NAME: Caesium.slnx
+      DEFAULT_PROJECT: Caesium
+      DOTNET_VERSION: 11.0.x
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Restore package
+        run: msbuild ${{ env.SOLUTION_NAME }} /t:Restore /p:Platform=x64 /p:Configuration=Release
+
+      - name: Decode the pfx
+        run: |
+          $pfx_cert_bytes = [System.Convert]::FromBase64String(${{ secrets.WINUI_PFX }})
+          $filepath = Join-Path /Path ${{ env.DEFAULT_PROJECT }} /ChildPath "GitHubActionsSecret.pfx"
+          [IO.File]::WriteAllBytes("$filepath", $pfx_cert_bytes)
+
+      - name: Build package
+        run: msbuild ${{ env.SOLUTION_NAME }} /p:Configuration=Release /p:Platform=x64 /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Always /p:AppxPackageDir="Package\" /p:PackageCertificateKeyFile=GitHubActionsSecret.pfx /p:GenerateAppxPackageOnBuild=true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: Packages/**
+          name: Package
+
+  release:
+    name: Make a release draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          path: Packages/
+
+      - name: Make a release
+        if: ${{ github.event_name == 'push' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            Packages/**/*.msix
+            Packages/**/*.msixbundle
+            Packages/**/*.cer
+            Packages/*.cer
+            Packages/*.msix
+            Packages/*.msixbundle
+          draft: true
+          generate_release_notes: true
+
+      - name: Make a release
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            Packages/**/*.msix
+            Packages/**/*.cer
+            Packages/**/*.msixbundle
+            Packages/*.msix
+            Packages/*.cer
+            Packages/*.msixbundle
+          draft: true
+          generate_release_notes: true
+          tag_name: ${{ inputs.tag }}
