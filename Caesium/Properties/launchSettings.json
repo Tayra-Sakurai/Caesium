@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Caesium (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Caesium (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
