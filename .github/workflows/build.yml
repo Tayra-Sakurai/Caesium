@@ -43,8 +43,8 @@ jobs:
 
       - name: Decode the pfx
         run: |
-          $pfx_cert_bytes = [System.Convert]::FromBase64String(${{ secrets.WINUI_PFX }})
-          $filepath = Join-Path /Path ${{ env.DEFAULT_PROJECT }} /ChildPath "GitHubActionsSecret.pfx"
+          $pfx_cert_bytes = [System.Convert]::FromBase64String("${{ secrets.WINUI_PFX }}")
+          $filepath = Join-Path /Path "${{ env.DEFAULT_PROJECT }}" /ChildPath "GitHubActionsSecret.pfx"
           [IO.File]::WriteAllBytes("$filepath", $pfx_cert_bytes)
 
       - name: Build package
