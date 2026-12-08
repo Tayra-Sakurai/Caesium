@@ -22,5 +22,10 @@ namespace Barium.Services
         /// <param name="notes">The notes used to generate questions.</param>
         /// <returns>A task that represents the asynchronous question-generation operation.</returns>
         Task<IList<string>> GenerateQuestionsAsync(string notes);
+
+        /// <summary>
+        /// The subject name to be used.
+        /// </summary>
+        string SubjectName { get; set; }
     }
 }

@@ -19,7 +19,10 @@ namespace Barium.Services
         public WindowsRecordingService(WhisperFactory whisperFactory)
         {
             this.whisperFactory = whisperFactory;
+            Recording = false;
         }
+
+        public bool Recording { get; set; }
 
         public async Task<string> TranscribeAsync()
         {
@@ -52,6 +55,7 @@ namespace Barium.Services
             wasapiRecorder.StartRecording();
             wasapiRecorder.DataAvailable += WasapiRecorder_DataAvailable;
             wasapiRecorder.RecordingStopped += WasapiRecorder_RecordingStopped;
+            Recording = true;
         }
 
         private void WasapiRecorder_RecordingStopped(object? sender, StoppedEventArgs e)
@@ -59,6 +63,7 @@ namespace Barium.Services
             writer?.Dispose();
             writer = null;
             wasapiRecorder?.Dispose();
+            Recording = false;
         }
 
         private void WasapiRecorder_DataAvailable(ReadOnlySpan<byte> buffer, NAudio.CoreAudioApi.AudioClientBufferFlags flags, long devicePosition, long qpcPosition)

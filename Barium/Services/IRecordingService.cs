@@ -20,5 +20,10 @@ namespace Barium.Services
         /// </summary>
         /// <returns>The task which represents the asynchronous action.</returns>
         Task StartRecordingAsync();
+
+        /// <summary>
+        /// Represents whether the interface is recording audio data.
+        /// </summary>
+        bool Recording { get; set; }
     }
 }

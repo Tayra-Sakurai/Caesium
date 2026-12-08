@@ -60,11 +60,16 @@ namespace Barium.Services
                 },
             });
             this.factory = factory;
+
+            SubjectName = string.Empty;
         }
 
         [Description("Returns the list of all available subject names.")]
         public async Task<List<string>> GetSubjectsAsync()
         {
+            if (!string.IsNullOrWhiteSpace(SubjectName))
+                return [SubjectName];
+
             using BariumContext context = await factory.CreateDbContextAsync();
 
             return await context.Subjects
@@ -73,7 +78,7 @@ namespace Barium.Services
         }
 
         [Description("Searches notes in the past.")]
-        public async Task<IEnumerable<TextSearchProvider.TextSearchResult>> TextSearchesAsync(string query, CancellationToken cancellationToken = default)
+        public async Task<IEnumerable<TextSearchProvider.TextSearchResult>> TextSearchesAsync([Description("The search query to search the notes.")] string query, CancellationToken cancellationToken = default)
         {
             using VectorStoreCollection<int, NoteStoreData> vectorStoreCollection = vectorStore.GetCollection<int, NoteStoreData>("notes");
 
@@ -111,5 +116,7 @@ namespace Barium.Services
             AgentResponse<QuestionsWrapper> response = await questionAgent.RunAsync<QuestionsWrapper>(notes);
             return response.Result.Questions;
         }
+
+        public string SubjectName { get; set; }
     }
 }
