@@ -46,9 +46,6 @@ namespace Caesium
                     case "home":
                         NavFrame.Navigate(typeof(HomePage));
                         break;
-                    case "about":
-                        NavFrame.Navigate(typeof(AboutPage));
-                        break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");
                 }
