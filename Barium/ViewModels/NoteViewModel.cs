@@ -186,5 +186,15 @@ namespace Barium.ViewModels
             OnPropertyChanged(nameof(NoteStorageFilePath));
             OnPropertyChanged(nameof(Subject));
         }
+
+        [RelayCommand(AllowConcurrentExecutions = false)]
+        private async Task OverwriteFromFileAsync()
+        {
+            IStorageFile? storageFile = await WeakReferenceMessenger.Default.Send(new FilePickRequestMessage());
+            if (storageFile == null)
+                return;
+            Notes = await FileIO.ReadTextAsync(storageFile, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+            NoteStorageFilePath = storageFile.Path;
+        }
     }
 }
